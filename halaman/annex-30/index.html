@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ANNEX 30 — Dokumen ACQUIN Psikologi</title>
+<link rel="stylesheet" href="../../style.css"></head><body>
+<div class="topbar"><div class="container">
+ <span>&#9742; +62-274-512474, +62-274-589621 | <a href="mailto:psikologi@uin-suka.ac.id">psikologi@uin-suka.ac.id</a></span><span class="sp"></span>
+ <select class="lang" aria-label="Bahasa"><option>id Indonesia</option></select>
+ <form class="search" id="sf"><input id="q" placeholder="Cari annex..." aria-label="Cari annex"><button aria-label="Cari">&#9906;</button></form>
+ <span class="soc"><a href="https://www.facebook.com/uinsk" aria-label="Facebook">f</a><a href="https://www.twitter.com/uinsk" aria-label="Twitter">t</a><a href="https://www.instagram.com/uinsk" aria-label="Instagram">in</a><a href="https://www.youtube.com/uinsk" aria-label="YouTube">&#9654;</a></span>
+</div></div>
+<header class="site"><div class="container">
+ <a class="logos" href="https://psikologi.uin-suka.ac.id"><img src="https://psikologi.uin-suka.ac.id/asset/images/uin-blu-unggul-sm.png" alt="UIN Sunan Kalijaga - BLU - Akreditasi Unggul"></a>
+ <button id="menuBtn" aria-label="Menu">&#9776;</button>
+ <div class="hd"><span class="ttl">Psikologi</span>
+  <nav id="mnav"><a href="https://psikologi.uin-suka.ac.id">Beranda Prodi</a><a href="../../" id="nHome">Dokumen ACQUIN</a><a href="https://psikologi.uin-suka.ac.id/id/dokumen">Dokumen Prodi</a></nav></div>
+</div></header>
+<section class="banner"><div class="container"><div class="crumb">Beranda &rsaquo; Dokumen ACQUIN</div><h1 id="bt">Dokumen ACQUIN</h1><p id="bs">Annex akreditasi internasional ACQUIN — Program Studi Psikologi UIN Sunan Kalijaga Yogyakarta</p></div></section>
+<div class="wrap"><main id="isi" tabindex="-1"></main>
+ <aside><div class="box" id="nav"></div></aside></div>
+<footer class="site"><div class="cols">
+ <div><h5>Program Studi Psikologi</h5>UIN Sunan Kalijaga Yogyakarta<br>Jl. Marsda Adisucipto, Yogyakarta</div>
+ <div><h5>Kontak</h5>Telp: +62-274-512474<br>Email: <a href="mailto:psikologi@uin-suka.ac.id">psikologi@uin-suka.ac.id</a></div>
+ <div><h5>Tautan</h5><a href="https://psikologi.uin-suka.ac.id">Situs Prodi Psikologi</a><br><a href="https://uin-suka.ac.id">UIN Sunan Kalijaga</a></div></div>
+ <div class="copy">&copy; 2026 Program Studi Psikologi UIN Sunan Kalijaga Yogyakarta — situs dokumen pendukung asesmen ACQUIN</div></footer>
+<script>var BASE="../../",CUR=30;</script>
+<script src="../../data.js"></script>
+<script>
+const S=SITE,$=s=>document.querySelector(s),esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nm=n=>`ANNEX ${n}`,U=n=>`${BASE}halaman/annex-${n}/`;
+function buildNav(cur){
+ $('#nav').innerHTML='<h4>Daftar Annex</h4>'+S.groups.map(g=>{let a='';for(let n=g.from;n<=g.to;n++)a+=`<a href="${U(n)}" class="${n==cur?'on':''}">${nm(n)}</a>`;
+  return `<details ${cur>=g.from&&cur<=g.to?'open':''}><summary>${g.id}</summary>${a}</details>`}).join('');}
+function home(q=''){
+ let list=Object.entries(S.annexes).filter(([n,t])=>!q||(nm(n)+' '+t).toLowerCase().includes(q.toLowerCase()));
+ $('#isi').innerHTML=`<h2 class="sec">Daftar Annex</h2><p class="sub">${q?`Hasil pencarian "${esc(q)}": ${list.length} annex`:'Pilih annex dari menu di samping atau daftar berikut.'}</p><div class="grid">${list.map(([n,t])=>`<a class="card" href="${U(n)}"><b>${nm(n)}</b><span>${esc(t)}</span></a>`).join('')||'<div class="empty">Tidak ditemukan.</div>'}</div>`;
+ buildNav(0);$('#bt').textContent='Dokumen ACQUIN';$('#bs').textContent='Annex akreditasi internasional ACQUIN — Program Studi Psikologi UIN Sunan Kalijaga Yogyakarta';}
+function annex(n){
+ n=+n;if(!S.annexes[n])return home();
+ const d=S.docs[n]||[],g=S.groups.find(g=>n>=g.from&&n<=g.to);
+ $('#isi').innerHTML=`<h2 class="sec">${nm(n)}</h2><p class="sub">${esc(S.annexes[n])} · ${g.id}</p>`+
+ (d.length?`<ol class="docs" style="list-style:none">${d.map(x=>`<li><span>${esc(x.t)}</span><a class="btn" target="_blank" rel="noopener" href="${esc(x.u)}">Buka dokumen</a></li>`).join('')}</ol>`:'<div class="empty">Dokumen untuk annex ini sedang disiapkan.</div>')+
+ `<div class="pager">${S.annexes[n-1]?`<a href="${U(n-1)}">← ${nm(n-1)}</a>`:'<span></span>'}${S.annexes[n+1]?`<a href="${U(n+1)}">${nm(n+1)} →</a>`:''}</div>`;
+ buildNav(n);document.title=`${nm(n)} — Dokumen ACQUIN Psikologi`;$('#bt').textContent=nm(n);$('#bs').textContent=S.annexes[n];}
+const hm=location.hash.match(/#\/annex\/(\d+)/);if(hm&&!CUR)location.replace(U(hm[1]));
+CUR?annex(CUR):home(new URLSearchParams(location.search).get('q')||'');
+$('#sf').onsubmit=e=>{e.preventDefault();location.href=BASE+'?q='+encodeURIComponent($('#q').value)};
+$('#menuBtn').onclick=()=>{$('#nav').classList.toggle('open');$('#mnav').classList.toggle('open')};
+</script></body></html>
